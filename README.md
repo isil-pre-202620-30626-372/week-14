@@ -36,3 +36,37 @@ Desde la clase principal se deben registrar, como mínimo, dos envíos estándar
 según su modalidad.
 
 Asimismo, se deberá mostrar el costo de al menos una orden sin descuento y con descuento promocional. Finalmente, el programa deberá calcular y mostrar el monto acumulado de todas las órdenes registradas.
+
+
+```mermaid
+    classDiagram 
+
+        class OrderManager {
+
+        }
+
+        class Order {
+
+        }
+
+        class Shippment {
+            <<abstract>>
+
+        }
+
+        class StandardShipment {
+
+        }
+
+        class ExpressShipment {
+
+        }
+
+        Shippment <|-- StandardShipment :extends
+        Shippment <|-- ExpressShipment :extends
+        Shippment <-- Order :has
+        OrderManager o--> Order :manages
+
+    
+
+```
