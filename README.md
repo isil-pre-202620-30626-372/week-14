@@ -39,34 +39,41 @@ Asimismo, se deberá mostrar el costo de al menos una orden sin descuento y con 
 
 
 ```mermaid
+
     classDiagram 
 
         class OrderManager {
-
+            -List<Order> orders
+            +addOrder(order: Order): void
         }
 
         class Order {
-
+            -Shippment shipment
+            +calculateCost(): double
+            +calculateCost(discount: double): double
         }
 
         class Shippment {
-            <<abstract>>
-
+            -int id
+            -double weight
+            -double rate
+            -String recipientCustomer
+            +calculateCost(): double
         }
 
         class StandardShipment {
-
+            -double handlingCharge
+            +calculateCost(): double
         }
 
         class ExpressShipment {
-
+            -double expressSurcharge
+            +calculateCost(): double
         }
 
         Shippment <|-- StandardShipment :extends
         Shippment <|-- ExpressShipment :extends
         Shippment <-- Order :has
         OrderManager o--> Order :manages
-
-    
 
 ```
